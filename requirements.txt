@@ -1,15 +1,24 @@
 fastapi
 uvicorn
+pydantic
+python-dotenv
+requests
+beautifulsoup4
+lxml
 langchain
-langchain-openai  # Or langchain-community for local models
-chromadb          # Or faiss-cpu if you prefer FAISS
-unstructured[md]  # For high-quality Markdown/Code parsing
-beautifulsoup4    # For the backup scraper logic
-playwright        # Required if your gpt-crawler uses it
-hashlib           # Built-in, but ensure your environment is 3.9+
-langchain
+langchain-core
+langchain-chroma
+langchain-ollama
+langchain-text-splitters
+langchain-openai
+chromadb
+unstructured[md]
 faiss-cpu
 sentence-transformers
 aiohttp
-beautifulsoup4
-lxml
+numpy
+cryptography
+gspread
+oauth2client
+pandas
+playwright
