@@ -1,0 +1,10 @@
+{
+  "endpoint": "v1/payment_refund",
+  "description": "Used to issue a full or partial refund for a specific transaction ID.",
+  "sample_payload": {
+    "sticky_transaction_id": "12345",
+    "amount": "10.00"
+  },
+  "php_curl_example": "curl_setopt($ch, CURLOPT_URL, 'https://api.sticky.io/v1/payment_refund');\ncurl_setopt($ch, CURLOPT_POSTFIELDS, json_encode(['sticky_transaction_id' => '12345', 'amount' => '10.00']));",
+  "common_errors": "Error 200: Refund amount exceeds original total. Error 100: Invalid Transaction ID."
+}

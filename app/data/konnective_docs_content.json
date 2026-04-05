@@ -1,0 +1,3 @@
+{
+  "/api/konnective_api_documentation": "# Konnective API Documentation\n\n## Official Source\n\n- Main documentation: https://apidocs.konnektive.com/\n- API documentation index: https://api.konnektive.com/docs/leads_import/\n\n## Currently Added In This Project\n\n- Import Click\n- Import Lead\n- Import Order\n- Import Upsale\n- Confirm Order\n- Confirm Paypal\n\n## Notes\n\n- Konnective support is provider-specific and separate from Sticky data.\n- Endpoint metadata for Konnective is stored in `app/data/konnective_endpoints.json`.\n- Documentation content for Konnective is stored in `app/data/konnective_docs_content.json`.\n"
+}

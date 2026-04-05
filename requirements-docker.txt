@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+langchain
+langchain-openai
+chromadb
+unstructured[md]
+beautifulsoup4
+playwright
+faiss-cpu
+sentence-transformers
+aiohttp
+lxml
+python-dotenv

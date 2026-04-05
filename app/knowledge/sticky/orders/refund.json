@@ -1,0 +1,10 @@
+{
+  "endpoint_name": "refund",
+  "description": "Refunds an order",
+  "search_keywords": ["refund", "order refund", "php refund"],
+  "sample_payload": {
+    "order_id": 12345
+  },
+  "php_curl_example": "<?php curl code ?>",
+  "common_errors": ["Missing order_id"]
+}

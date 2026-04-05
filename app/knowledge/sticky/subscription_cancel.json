@@ -1,0 +1,10 @@
+{
+  "endpoint": "v1/order_update_recurring",
+  "description": "Stops the recurring billing cycle for a subscription order.",
+  "sample_payload": {
+    "order_id": "8888",
+    "status": "stop"
+  },
+  "php_curl_example": "curl_setopt($ch, CURLOPT_URL, 'https://api.sticky.io/v1/order_update_recurring');",
+  "note": "Setting status to 'stop' prevents any further rebills on this order ID."
+}

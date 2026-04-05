@@ -1,0 +1,11 @@
+{
+  "endpoint": "v1/new_order_import",
+  "description": "Adds an upsell to an existing customer journey. Use the same email or customer_id to link it.",
+  "sample_payload": {
+    "campaign_id": "1",
+    "product_id": "50",
+    "shipping_id": "1",
+    "customer_id": "999"
+  },
+  "php_curl_example": "// Set POSTFIELDS with campaign_id and product_id for the upsell item."
+}

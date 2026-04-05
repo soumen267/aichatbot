@@ -1,0 +1,8 @@
+{
+  "endpoint": "v1/customer_view",
+  "description": "Retrieves detailed information about a customer based on their ID or email address.",
+  "sample_payload": {
+    "customer_id": "12345"
+  },
+  "php_curl_example": "// Use customer_id in the payload to retrieve history and billing details."
+}
