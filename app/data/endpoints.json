@@ -1,14 +1,16 @@
 {
   "/api/validate_credentials": {
     "method": "POST",
-    "request_fields": [
-      "response_code"
-    ],
+    "display_name": "validate_credentials",
+    "provider": "sticky",
+    "request_fields": [],
     "sample_payload": {},
     "source": "https://developer-prod.sticky.io/#validate_credentials"
   },
   "/api/customer_find_active_product": {
     "method": "POST",
+    "display_name": "customer_find_active_product",
+    "provider": "sticky",
     "request_fields": [
       "customer_id",
       "campaign_id"
@@ -21,6 +23,8 @@
   },
   "/api/product_attribute_index": {
     "method": "POST",
+    "display_name": "product_attribute_index",
+    "provider": "sticky",
     "request_fields": [
       "product_id"
     ],
@@ -33,24 +37,16 @@
   },
   "/api/product_bundle_index": {
     "method": "POST",
-    "request_fields": [
-      "data",
-      "response_code",
-      "id",
-      "name",
-      "type_id",
-      "type_name",
-      "price",
-      "price_type_id",
-      "price_type_name",
-      "max_items",
-      "description"
-    ],
+    "display_name": "product_bundle_index",
+    "provider": "sticky",
+    "request_fields": [],
     "sample_payload": {},
     "source": "https://developer-prod.sticky.io/#product_bundle_index"
   },
   "/api/product_bundle_view": {
     "method": "POST",
+    "display_name": "product_bundle_view",
+    "provider": "sticky",
     "request_fields": [
       "product_id"
     ],
@@ -61,6 +57,8 @@
   },
   "/api/product_copy": {
     "method": "POST",
+    "display_name": "product_copy",
+    "provider": "sticky",
     "request_fields": [
       "product_id",
       "new_name"
@@ -73,6 +71,8 @@
   },
   "/api/product_create": {
     "method": "POST",
+    "display_name": "product_create",
+    "provider": "sticky",
     "request_fields": [
       "product_name",
       "category_id",
@@ -127,6 +127,8 @@
   },
   "/api/product_delete": {
     "method": "POST",
+    "display_name": "product_delete",
+    "provider": "sticky",
     "request_fields": [
       "product_id"
     ],
@@ -137,6 +139,8 @@
   },
   "/api/product_index": {
     "method": "POST",
+    "display_name": "product_index",
+    "provider": "sticky",
     "request_fields": [
       "product_id"
     ],
@@ -150,6 +154,8 @@
   },
   "/api/product_update": {
     "method": "POST",
+    "display_name": "product_update",
+    "provider": "sticky",
     "request_fields": [
       "product_id"
     ],
@@ -175,28 +181,58 @@
     },
     "source": "https://developer-prod.sticky.io/#product_update"
   },
-  "/api/billing_model_view": {
+  "/api/billing_model_view_by_offer_id": {
     "method": "POST",
+    "display_name": "billing_model_view by offer_id",
+    "provider": "sticky",
     "request_fields": [
       "offer_id"
     ],
     "sample_payload": {
       "offer_id": "8"
     },
-    "source": "https://developer-prod.sticky.io/#billing_model_view"
+    "source": "https://developer-prod.sticky.io/#billing_model_view_by_offer_id"
   },
-  "/api/offer_view": {
+  "/api/billing_model_view_by_id": {
     "method": "POST",
+    "display_name": "billing_model_view by id",
+    "provider": "sticky",
+    "request_fields": [
+      "id"
+    ],
+    "sample_payload": {
+      "id": "2"
+    },
+    "source": "https://developer-prod.sticky.io/#billing_model_view_by_id"
+  },
+  "/api/offer_view_by_campaign_id": {
+    "method": "POST",
+    "display_name": "offer_view by campaign_id",
+    "provider": "sticky",
     "request_fields": [
       "campaign_id"
     ],
     "sample_payload": {
       "campaign_id": 25
     },
-    "source": "https://developer-prod.sticky.io/#offer_view"
+    "source": "https://developer-prod.sticky.io/#offer_view_by_campaign_id"
+  },
+  "/api/offer_view_by_offer_id": {
+    "method": "POST",
+    "display_name": "offer_view by offer_id",
+    "provider": "sticky",
+    "request_fields": [
+      "offer_id"
+    ],
+    "sample_payload": {
+      "offer_id": 4
+    },
+    "source": "https://developer-prod.sticky.io/#offer_view_by_offer_id"
   },
   "/api/repost_to_fulfillment": {
     "method": "POST",
+    "display_name": "repost_to_fulfillment",
+    "provider": "sticky",
     "request_fields": [
       "order_id"
     ],
@@ -207,6 +243,8 @@
   },
   "/api/shipping_method_find": {
     "method": "POST",
+    "display_name": "shipping_method_find",
+    "provider": "sticky",
     "request_fields": [
       "campaign_id",
       "search_type",
@@ -227,6 +265,8 @@
   },
   "/api/shipping_method_view": {
     "method": "POST",
+    "display_name": "shipping_method_view",
+    "provider": "sticky",
     "request_fields": [
       "shipping_id"
     ],
@@ -237,12 +277,16 @@
   },
   "/api/campaign_find_active": {
     "method": "POST",
+    "display_name": "campaign_find_active",
+    "provider": "sticky",
     "request_fields": [],
     "sample_payload": {},
     "source": "https://developer-prod.sticky.io/#campaign_find_active"
   },
   "/api/campaign_view": {
     "method": "POST",
+    "display_name": "campaign_view",
+    "provider": "sticky",
     "request_fields": [
       "campaign_id"
     ],
@@ -253,6 +297,8 @@
   },
   "/api/new_prospect": {
     "method": "POST",
+    "display_name": "new_prospect",
+    "provider": "sticky",
     "request_fields": [
       "campaignId",
       "email",
@@ -305,6 +351,8 @@
   },
   "/api/prospect_find": {
     "method": "POST",
+    "display_name": "prospect_find",
+    "provider": "sticky",
     "request_fields": [
       "campaign_id",
       "start_date",
@@ -340,6 +388,8 @@
   },
   "/api/prospect_update": {
     "method": "POST",
+    "display_name": "prospect_update",
+    "provider": "sticky",
     "request_fields": [
       "prospect_id"
     ],
@@ -364,6 +414,8 @@
   },
   "/api/prospect_view": {
     "method": "POST",
+    "display_name": "prospect_view",
+    "provider": "sticky",
     "request_fields": [
       "prospect_id"
     ],
@@ -374,6 +426,8 @@
   },
   "/api/authorize_payment": {
     "method": "POST",
+    "display_name": "authorize_payment",
+    "provider": "sticky",
     "request_fields": [
       "billingFirstName",
       "billingLastName",
@@ -550,6 +604,8 @@
   },
   "/api/gateway_view": {
     "method": "POST",
+    "display_name": "gateway_view",
+    "provider": "sticky",
     "request_fields": [
       "gateway_id"
     ],
@@ -563,6 +619,8 @@
   },
   "/api/get_alternative_provider": {
     "method": "POST",
+    "display_name": "get_alternative_provider",
+    "provider": "sticky",
     "request_fields": [
       "alt_pay_type",
       "campaign_id",
@@ -598,6 +656,8 @@
   },
   "/api/payment_router_view": {
     "method": "POST",
+    "display_name": "payment_router_view",
+    "provider": "sticky",
     "request_fields": [
       "payment_router_id"
     ],
@@ -609,24 +669,187 @@
     "source": "https://developer-prod.sticky.io/#payment_router_view"
   },
   "/api/three_d_redirect": {
-    "type": "api",
-    "display_name": "3D Redirect",
-    "aliases": [
-      "3d redirect",
-      "three d redirect",
-      "three_d_redirect"
-    ],
     "method": "POST",
+    "display_name": "three_d_redirect",
+    "provider": "sticky",
     "request_fields": [
-      "order_id"
+      "billingFirstName",
+      "billingLastName",
+      "billingAddress1",
+      "billingAddress2",
+      "billingCity",
+      "billingState",
+      "billingZip",
+      "billingCountry",
+      "phone",
+      "email",
+      "creditCardType",
+      "creditCardNumber",
+      "expirationDate",
+      "CVV",
+      "shippingId",
+      "tranType",
+      "ipAddress",
+      "campaignId",
+      "products",
+      "gift",
+      "notes",
+      "AFID",
+      "SID",
+      "AFFID",
+      "C1",
+      "C2",
+      "C3",
+      "AID",
+      "OPT",
+      "click_id",
+      "billingSameAsShipping",
+      "shippingAddress1",
+      "shippingAddress2",
+      "shippingCity",
+      "shippingState",
+      "shippingZip",
+      "shippingCountry",
+      "forceGatewayId",
+      "preserve_force_gateway",
+      "createdBy",
+      "thm_session_id",
+      "total_installments",
+      "alt_pay_token",
+      "alt_pay_payer_id",
+      "secretSSN",
+      "force_subscription_cycle",
+      "recurring_days",
+      "subscription_week",
+      "subscription_day",
+      "master_order_id",
+      "promoCode",
+      "temp_customer_id",
+      "three_d_redirect_url",
+      "alt_pay_return_url",
+      "sessionId",
+      "cascade_override",
+      "create_member",
+      "event_id",
+      "ssn_nmi",
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_content",
+      "utm_term",
+      "device_category",
+      "checkingAccountNumber",
+      "checkingRoutingNumber",
+      "sepa_iban",
+      "sepa_bic",
+      "eurodebit_acct_num",
+      "eurodebit_route_num",
+      "referrer_id"
     ],
     "sample_payload": {
-      "order_id": "11436"
+      "billingFirstName": "PostingBilling",
+      "billingLastName": "APILastname",
+      "billingAddress1": "56 Escobar St",
+      "billingAddress2": "FL 7",
+      "billingCity": "Houston",
+      "billingState": "TX",
+      "billingZip": "33655",
+      "billingCountry": "US",
+      "phone": "8135551212",
+      "email": "postman@apitest.com",
+      "creditCardType": "VISA",
+      "creditCardNumber": "1444444444444440",
+      "expirationDate": "0628",
+      "CVV": "123",
+      "shippingId": "2",
+      "tranType": "Sale",
+      "ipAddress": "198.4.3.2",
+      "campaignId": "4",
+      "products": {
+        "16": {
+          "offer_id": "8",
+          "billing_model_id": "4",
+          "quantity": "2"
+        },
+        "4": {
+          "offer_id": "8",
+          "billing_model_id": "6",
+          "quantity": "1",
+          "children": [
+            {
+              "product_id": "1",
+              "quantity": "2"
+            },
+            {
+              "product_id": "2",
+              "quantity": "1"
+            }
+          ]
+        }
+      },
+      "gift": {
+        "email": "gift@email.com",
+        "message": "This is a gift order and this is a gift message"
+      },
+      "notes": "This is a test order",
+      "AFID": "AFID",
+      "SID": "SID",
+      "AFFID": "AFFID",
+      "C1": "C1",
+      "C2": "C2",
+      "C3": "C3",
+      "AID": "AID",
+      "OPT": "OPT",
+      "click_id": "abc123",
+      "billingSameAsShipping": "YES",
+      "shippingAddress1": "123 Medellin St",
+      "shippingAddress2": "APT 7",
+      "shippingCity": "Santo Alto",
+      "shippingState": "TX",
+      "shippingZip": "33544",
+      "shippingCountry": "US",
+      "forceGatewayId": "",
+      "preserve_force_gateway": "",
+      "createdBy": "",
+      "thm_session_id": "",
+      "total_installments": "",
+      "alt_pay_token": "",
+      "alt_pay_payer_id": "",
+      "secretSSN": "",
+      "force_subscription_cycle": "",
+      "recurring_days": "",
+      "subscription_week": "",
+      "subscription_day": "",
+      "master_order_id": "",
+      "promoCode": "",
+      "temp_customer_id": "",
+      "three_d_redirect_url": "",
+      "alt_pay_return_url": "",
+      "sessionId": "",
+      "cascade_override": "",
+      "create_member": "",
+      "event_id": "",
+      "ssn_nmi": "",
+      "utm_source": "source",
+      "utm_medium": "medium",
+      "utm_campaign": "campaign",
+      "utm_content": "content",
+      "utm_term": "term",
+      "device_category": "mobile",
+      "checkingAccountNumber": "",
+      "checkingRoutingNumber": "",
+      "sepa_iban": "",
+      "sepa_bic": "",
+      "eurodebit_acct_num": "",
+      "eurodebit_route_num": "",
+      "referrer_id": ""
     },
     "source": "https://developer-prod.sticky.io/#three_d_redirect"
   },
   "/api/coupon_validate": {
     "method": "POST",
+    "display_name": "coupon_validate",
+    "provider": "sticky",
     "request_fields": [
       "shipping_id",
       "promo_code",
@@ -668,85 +891,205 @@
   },
   "/api/new_order": {
     "method": "POST",
+    "display_name": "new_order",
+    "provider": "sticky",
     "request_fields": [
+      "creditCardType",
+      "wallet_token",
       "firstName",
       "lastName",
-      "currency",
       "billingFirstName",
       "billingLastName",
       "billingAddress1",
+      "billingAddress2",
       "billingCity",
       "billingState",
       "billingZip",
       "billingCountry",
       "phone",
       "email",
-      "creditCardType",
-      "creditCardNumber",
-      "expirationDate",
-      "CVV",
       "shippingId",
       "tranType",
       "ipAddress",
       "campaignId",
       "offers",
+      "gift",
+      "notes",
+      "AFID",
+      "SID",
+      "AFFID",
+      "C1",
+      "C2",
+      "C3",
+      "AID",
+      "OPT",
+      "click_id",
       "billingSameAsShipping",
       "shippingAddress1",
+      "shippingAddress2",
       "shippingCity",
       "shippingState",
       "shippingZip",
       "shippingCountry",
       "forceGatewayId",
-      "preserve_force_gateway"
+      "preserve_force_gateway",
+      "thm_session_id",
+      "total_installments",
+      "alt_pay_token",
+      "alt_pay_payer_id",
+      "secretSSN",
+      "promoCode",
+      "temp_customer_id",
+      "three_d_redirect_url",
+      "alt_pay_return_url",
+      "sessionId",
+      "cascade_override",
+      "create_member",
+      "event_id",
+      "ssn_nmi",
+      "utm_source",
+      "utm_medium",
+      "utm_campaign",
+      "utm_content",
+      "utm_term",
+      "device_category",
+      "checkingAccountNumber",
+      "checkingRoutingNumber",
+      "sepa_iban",
+      "sepa_bic",
+      "eurodebit_acct_num",
+      "eurodebit_route_num",
+      "referrer_id",
+      "conversion_id",
+      "cavv",
+      "eci",
+      "xid"
     ],
     "sample_payload": {
-      "firstName": "Currencytest",
-      "lastName": "Test",
-      "currency": "JPYY",
-      "billingFirstName": "LimeLight",
-      "billingLastName": "Test",
-      "billingAddress1": "123 Test St",
-      "billingCity": "Palm Harbor",
-      "billingState": "FL",
-      "billingZip": "34684",
+      "creditCardType": "applepay",
+      "wallet_token": "98HJ5G93U5HG894GHJU9TJGT89IRJG9I8T5R8I",
+      "firstName": "Postman",
+      "lastName": "API",
+      "billingFirstName": "PostingBilling",
+      "billingLastName": "APILastname",
+      "billingAddress1": "56 Escobar St",
+      "billingAddress2": "FL 7",
+      "billingCity": "Houston",
+      "billingState": "TX",
+      "billingZip": "33655",
       "billingCountry": "US",
-      "phone": "9876543210",
-      "email": "currencytest@apitest.com",
-      "creditCardType": "VISA",
-      "creditCardNumber": "4263982640269299",
-      "expirationDate": "0223",
-      "CVV": "837",
-      "shippingId": "52",
+      "phone": "8135551212",
+      "email": "postman@apitest.com",
+      "shippingId": "2",
       "tranType": "Sale",
-      "ipAddress": "2600:1003:b110:ce17:fc26:ae54:ad0d:f67",
-      "campaignId": "557",
+      "ipAddress": "198.4.3.2",
+      "campaignId": "4",
       "offers": [
         {
-          "offer_id": 704,
-          "product_id": 855,
+          "offer_id": 6,
+          "product_id": 608,
           "billing_model_id": 2,
-          "quantity": 1
+          "quantity": 2,
+          "step_num": 2,
+          "variant": [
+            {
+              "attribute_name": "size",
+              "attribute_value": "XL"
+            },
+            {
+              "attribute_name": "color",
+              "attribute_value": "Blue"
+            }
+          ]
         },
         {
-          "offer_id": 704,
-          "product_id": 884,
-          "billing_model_id": 547,
-          "quantity": 1
+          "offer_id": 10,
+          "product_id": 4,
+          "billing_model_id": 6,
+          "quantity": 1,
+          "children": [
+            {
+              "product_id": 1,
+              "quantity": 2
+            },
+            {
+              "product_id": 2,
+              "quantity": 1
+            }
+          ]
+        },
+        {
+          "offer_id": 8,
+          "product_id": 16,
+          "billing_model_id": 4,
+          "quantity": 2,
+          "step_num": 3,
+          "trial": {
+            "product_id": 16
+          }
         }
       ],
+      "gift": {
+        "email": "gift@email.com",
+        "message": "This is a gift order and this is a gift message"
+      },
+      "notes": "This is a test order using new_order",
+      "AFID": "AFID",
+      "SID": "SID",
+      "AFFID": "AFFID",
+      "C1": "C1",
+      "C2": "C2",
+      "C3": "C3",
+      "AID": "AID",
+      "OPT": "OPT",
+      "click_id": "abc123",
       "billingSameAsShipping": "YES",
-      "shippingAddress1": "123 Test St",
-      "shippingCity": "Palm Harbor",
-      "shippingState": "FL",
-      "shippingZip": "34684",
+      "shippingAddress1": "123 Medellin St",
+      "shippingAddress2": "APT 7",
+      "shippingCity": "Santo Alto",
+      "shippingState": "TX",
+      "shippingZip": "33544",
       "shippingCountry": "US",
-      "forceGatewayId": "704",
-      "preserve_force_gateway": "1"
+      "forceGatewayId": "",
+      "preserve_force_gateway": "",
+      "thm_session_id": "",
+      "total_installments": "",
+      "alt_pay_token": "",
+      "alt_pay_payer_id": "",
+      "secretSSN": "",
+      "promoCode": "",
+      "temp_customer_id": "",
+      "three_d_redirect_url": "",
+      "alt_pay_return_url": "",
+      "sessionId": "",
+      "cascade_override": "",
+      "create_member": "",
+      "event_id": "",
+      "ssn_nmi": "",
+      "utm_source": "source",
+      "utm_medium": "medium",
+      "utm_campaign": "campaign",
+      "utm_content": "content",
+      "utm_term": "term",
+      "device_category": "mobile",
+      "checkingAccountNumber": "",
+      "checkingRoutingNumber": "",
+      "sepa_iban": "",
+      "sepa_bic": "",
+      "eurodebit_acct_num": "",
+      "eurodebit_route_num": "",
+      "referrer_id": "ABCD1234",
+      "conversion_id": "addc703c-6ffd-11e8-a1ea-12f0b4779fbe",
+      "cavv": "BwABAwJoEAAAAABhdWgQAAAAAAA=",
+      "eci": "06",
+      "xid": "YmUyMnFoMmJpbHM1aGJzNjd2MGc="
     },
     "source": "https://developer-prod.sticky.io/#new_order"
   },
   "/api/new_order_card_on_file": {
     "method": "POST",
+    "display_name": "new_order_card_on_file",
+    "provider": "sticky",
     "request_fields": [
       "previousOrderId",
       "shippingId",
@@ -864,6 +1207,8 @@
   },
   "/api/new_upsell": {
     "method": "POST",
+    "display_name": "new_upsell",
+    "provider": "sticky",
     "request_fields": [
       "previousOrderId",
       "shippingId",
@@ -944,6 +1289,8 @@
   },
   "/api/new_order_with_prospect": {
     "method": "POST",
+    "display_name": "new_order_with_prospect",
+    "provider": "sticky",
     "request_fields": [
       "prospectId",
       "creditCardNumber",
@@ -1103,6 +1450,8 @@
   },
   "/api/order_calculate_refund": {
     "method": "POST",
+    "display_name": "order_calculate_refund",
+    "provider": "sticky",
     "request_fields": [
       "order_id"
     ],
@@ -1113,6 +1462,8 @@
   },
   "/api/order_force_bill": {
     "method": "POST",
+    "display_name": "order_force_bill",
+    "provider": "sticky",
     "request_fields": [
       "order_id",
       "forceGatewayId",
@@ -1129,6 +1480,8 @@
   },
   "/api/order_find": {
     "method": "POST",
+    "display_name": "order_find",
+    "provider": "sticky",
     "request_fields": [
       "campaign_id",
       "start_date",
@@ -1168,6 +1521,8 @@
   },
   "/api/order_find_overdue": {
     "method": "POST",
+    "display_name": "order_find_overdue",
+    "provider": "sticky",
     "request_fields": [
       "days"
     ],
@@ -1178,6 +1533,8 @@
   },
   "/api/order_find_updated": {
     "method": "POST",
+    "display_name": "order_find_updated",
+    "provider": "sticky",
     "request_fields": [
       "campaign_id",
       "start_date",
@@ -1228,6 +1585,8 @@
   },
   "/api/order_view": {
     "method": "POST",
+    "display_name": "order_view",
+    "provider": "sticky",
     "request_fields": [
       "order_id",
       "return_variants"
@@ -1242,6 +1601,8 @@
   },
   "/api/order_update": {
     "method": "POST",
+    "display_name": "order_update",
+    "provider": "sticky",
     "request_fields": [
       "order_id"
     ],
@@ -1259,6 +1620,8 @@
   },
   "/api/order_product_refund": {
     "method": "POST",
+    "display_name": "order_product_refund",
+    "provider": "sticky",
     "request_fields": [
       "order_id",
       "product_id",
@@ -1277,6 +1640,8 @@
   },
   "/api/order_product_return": {
     "method": "POST",
+    "display_name": "order_product_return",
+    "provider": "sticky",
     "request_fields": [
       "order_id",
       "product_id",
@@ -1293,6 +1658,8 @@
   },
   "/api/order_refund": {
     "method": "POST",
+    "display_name": "order_refund",
+    "provider": "sticky",
     "request_fields": [
       "order_id",
       "amount",
@@ -1309,6 +1676,8 @@
   },
   "/api/order_reprocess": {
     "method": "POST",
+    "display_name": "order_reprocess",
+    "provider": "sticky",
     "request_fields": [
       "order_id"
     ],
@@ -1319,6 +1688,8 @@
   },
   "/api/order_void": {
     "method": "POST",
+    "display_name": "order_void",
+    "provider": "sticky",
     "request_fields": [
       "order_id"
     ],
@@ -1329,6 +1700,8 @@
   },
   "/api/skip_next_billing": {
     "method": "POST",
+    "display_name": "skip_next_billing",
+    "provider": "sticky",
     "request_fields": [
       "subscription_id",
       "skip_next_product"
@@ -1341,6 +1714,8 @@
   },
   "/api/subscription_order_update": {
     "method": "POST",
+    "display_name": "subscription_order_update",
+    "provider": "sticky",
     "request_fields": [
       "order_id",
       "product_id",
@@ -1355,6 +1730,8 @@
   },
   "/api/customer_find": {
     "method": "POST",
+    "display_name": "customer_find",
+    "provider": "sticky",
     "request_fields": [
       "campaign_id",
       "start_date",
@@ -1390,6 +1767,8 @@
   },
   "/api/customer_view": {
     "method": "POST",
+    "display_name": "customer_view",
+    "provider": "sticky",
     "request_fields": [
       "customer_id"
     ],
@@ -1400,6 +1779,8 @@
   },
   "/api/member_check_session": {
     "method": "POST",
+    "display_name": "member_check_session",
+    "provider": "sticky",
     "request_fields": [
       "token"
     ],
@@ -1410,6 +1791,8 @@
   },
   "/api/member_create": {
     "method": "POST",
+    "display_name": "member_create",
+    "provider": "sticky",
     "request_fields": [
       "customer_id",
       "email",
@@ -1424,6 +1807,8 @@
   },
   "/api/member_delete": {
     "method": "POST",
+    "display_name": "member_delete",
+    "provider": "sticky",
     "request_fields": [
       "email"
     ],
@@ -1434,12 +1819,16 @@
   },
   "/api/member_event_index": {
     "method": "POST",
+    "display_name": "member_event_index",
+    "provider": "sticky",
     "request_fields": [],
     "sample_payload": {},
     "source": "https://developer-prod.sticky.io/#member_event_index"
   },
   "/api/member_forgot_password": {
     "method": "POST",
+    "display_name": "member_forgot_password",
+    "provider": "sticky",
     "request_fields": [
       "email",
       "event_id"
@@ -1452,6 +1841,8 @@
   },
   "/api/member_login": {
     "method": "POST",
+    "display_name": "member_login",
+    "provider": "sticky",
     "request_fields": [
       "email",
       "member_password"
@@ -1464,6 +1855,8 @@
   },
   "/api/member_logout": {
     "method": "POST",
+    "display_name": "member_logout",
+    "provider": "sticky",
     "request_fields": [
       "token"
     ],
@@ -1474,6 +1867,8 @@
   },
   "/api/member_reset_password": {
     "method": "POST",
+    "display_name": "member_reset_password",
+    "provider": "sticky",
     "request_fields": [
       "email",
       "member_temp_password",
@@ -1488,6 +1883,8 @@
   },
   "/api/member_update": {
     "method": "POST",
+    "display_name": "member_update",
+    "provider": "sticky",
     "request_fields": [
       "email",
       "current_member_password",
@@ -1502,6 +1899,8 @@
   },
   "/api/member_view": {
     "method": "POST",
+    "display_name": "member_view",
+    "provider": "sticky",
     "request_fields": [
       "email"
     ],
@@ -1509,53 +1908,5 @@
       "email": "example@member.com"
     },
     "source": "https://developer-prod.sticky.io/#member_view"
-  },
-  "/api/code_definitions": {
-    "type": "documentation",
-    "display_name": "Code Definitions",
-    "aliases": [
-      "code definitions"
-    ],
-    "method": "unknown",
-    "request_fields": [],
-    "sample_payload": {},
-    "source": "https://developer-prod.sticky.io/#code_definitions"
-  },
-  "/api/paypal_guide": {
-    "type": "documentation",
-    "display_name": "PayPal Guide",
-    "method": "unknown",
-    "request_fields": [],
-    "sample_payload": {},
-    "source": "https://developer-prod.sticky.io/#paypal_guide"
-  },
-  "/api/gratify": {
-    "type": "documentation",
-    "display_name": "Gratify",
-    "method": "unknown",
-    "request_fields": [],
-    "sample_payload": {},
-    "source": "https://developer-prod.sticky.io/#gratify"
-  },
-  "/api/3d_verify": {
-    "type": "documentation",
-    "display_name": "3D Verify",
-    "aliases": [
-      "3d verify",
-      "three d verify",
-      "3d verification"
-    ],
-    "method": "unknown",
-    "request_fields": [],
-    "sample_payload": {},
-    "source": "https://developer-prod.sticky.io/#3d_verify"
-  },
-  "/api/stickyio_traffic_attribution": {
-    "type": "documentation",
-    "display_name": "Sticky.io Traffic Attribution",
-    "method": "unknown",
-    "request_fields": [],
-    "sample_payload": {},
-    "source": "https://developer-prod.sticky.io/#stickyio_traffic_attribution"
   }
 }

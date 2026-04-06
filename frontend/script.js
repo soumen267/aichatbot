@@ -11,6 +11,31 @@ const sessionId = window.crypto?.randomUUID
     : "session-" + Date.now();
 const API_BASE = window.location.port === "8000" ? "" : "http://127.0.0.1:8000";
 const REQUEST_TIMEOUT_MS = 15000;
+const STICKY_CATEGORY_ORDER = [
+    "Credentials",
+    "Products",
+    "Billing Models and Offers",
+    "Shipping and Fulfillment",
+    "Campaigns",
+    "Prospects",
+    "Payments",
+    "Orders",
+    "Customers",
+    "Members",
+    "Documentation"
+];
+const STICKY_CATEGORY_KEYWORDS = [
+    { name: "Credentials", patterns: ["validate_credentials"] },
+    { name: "Products", patterns: ["product_", "billing_model_", "offer_"] },
+    { name: "Shipping and Fulfillment", patterns: ["shipping_method_", "repost_to_fulfillment"] },
+    { name: "Campaigns", patterns: ["campaign_"] },
+    { name: "Prospects", patterns: ["prospect_", "new_prospect"] },
+    { name: "Payments", patterns: ["authorize_payment", "gateway_", "payment_router_", "get_alternative_provider", "three_d_redirect", "coupon_validate"] },
+    { name: "Orders", patterns: ["new_order", "new_upsell", "upsell_import", "order_", "skip_next_billing", "subscription_order_update"] },
+    { name: "Customers", patterns: ["customer_"] },
+    { name: "Members", patterns: ["member_"] },
+    { name: "Documentation", patterns: ["code_definitions", "paypal_guide", "gratify", "3d_verify", "stickyio_traffic_attribution"] }
+];
 
 function getSelectedProvider() {
     return document.getElementById("providerSelect")?.value || "sticky";
@@ -32,10 +57,25 @@ function createTimedController() {
     return { controller, timeoutId };
 }
 
+function escapeHtml(value) {
+    return String(value)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
 function renderEndpoints(endpoints) {
     const list = document.getElementById("endpointList");
+    const provider = getSelectedProvider();
+    if (provider === "sticky") {
+        renderStickyGroupedEndpoints(endpoints, list);
+        return;
+    }
+
     list.innerHTML = endpoints.map((endpoint) => `
-        <button class="endpoint-item" onclick="useEndpoint('${endpoint}')">${formatEndpointLabel(endpoint)}</button>
+        <button class="endpoint-item" onclick="useEndpoint('${escapeHtml(endpoint)}')">${formatEndpointLabel(endpoint)}</button>
     `).join("");
 }
 
@@ -64,6 +104,55 @@ function formatEndpointLabel(endpoint) {
         .replace(/\bapi\b/g, "API");
 
     return label.replace(/\b\w/g, (char) => char.toUpperCase());
+}
+
+function getStickyCategory(endpoint) {
+    const cleanEndpoint = endpoint.replace("/api/", "");
+    const meta = getEndpointMeta(endpoint);
+    if (meta?.type === "documentation") {
+        return "Documentation";
+    }
+
+    for (const category of STICKY_CATEGORY_KEYWORDS) {
+        if (category.patterns.some((pattern) => cleanEndpoint.includes(pattern))) {
+            return category.name;
+        }
+    }
+
+    return "Documentation";
+}
+
+function renderStickyGroupedEndpoints(endpoints, list) {
+    const grouped = new Map();
+    STICKY_CATEGORY_ORDER.forEach((category) => grouped.set(category, []));
+
+    endpoints.forEach((endpoint) => {
+        const category = getStickyCategory(endpoint);
+        if (!grouped.has(category)) {
+            grouped.set(category, []);
+        }
+        grouped.get(category).push(endpoint);
+    });
+
+    const sections = [];
+    grouped.forEach((items, category) => {
+        if (!items.length) {
+            return;
+        }
+
+        const buttons = items.map((endpoint) => `
+            <button class="endpoint-item endpoint-item-child" onclick="useEndpoint('${escapeHtml(endpoint)}')">${formatEndpointLabel(endpoint)}</button>
+        `).join("");
+
+        sections.push(`
+            <details class="endpoint-group" ${category === "Orders" ? "open" : ""}>
+                <summary class="endpoint-group-title">${category}</summary>
+                <div class="endpoint-group-items">${buttons}</div>
+            </details>
+        `);
+    });
+
+    list.innerHTML = sections.join("");
 }
 
 function filterEndpoints() {

@@ -1,6 +1,7 @@
 import html
 import json
 import re
+from urllib.parse import parse_qsl, urlparse
 
 import requests
 from langchain_core.documents import Document
@@ -46,6 +47,71 @@ def extract_sample_payload(raw_body: str):
     return {}
 
 
+def payload_score(value):
+    if isinstance(value, dict):
+        return len(value) + sum(payload_score(item) for item in value.values())
+    if isinstance(value, list):
+        return len(value) + sum(payload_score(item) for item in value)
+    return 1 if value not in (None, "") else 0
+
+
+def extract_payload_from_url(url_data):
+    if isinstance(url_data, str) and url_data:
+        parsed = urlparse(url_data)
+        payload = dict(parse_qsl(parsed.query, keep_blank_values=True))
+        return payload if payload else {}
+
+    if isinstance(url_data, dict):
+        query = url_data.get("query", [])
+        payload = {}
+        for param in query:
+            key = param.get("key")
+            if not key or key in payload:
+                continue
+            payload[key] = param.get("value", "")
+        if payload:
+            return payload
+
+        raw_url = url_data.get("raw")
+        if raw_url:
+            parsed = urlparse(raw_url)
+            raw_payload = dict(parse_qsl(parsed.query, keep_blank_values=True))
+            if raw_payload:
+                return raw_payload
+
+    return {}
+
+
+def extract_sample_payload_from_item(item: dict):
+    request = item.get("request", {})
+
+    raw_body = request.get("body", {}).get("raw", "")
+    payload = extract_sample_payload(raw_body)
+    if payload:
+        return payload
+
+    payload = extract_payload_from_url(request.get("url"))
+    if payload:
+        return payload
+
+    candidates = []
+
+    for response in item.get("response", []):
+        original_request = response.get("originalRequest", {})
+        payload = extract_sample_payload(original_request.get("body", {}).get("raw", ""))
+        if payload:
+            candidates.append(payload)
+
+        payload = extract_payload_from_url(original_request.get("url"))
+        if payload:
+            candidates.append(payload)
+
+    if not candidates:
+        return {}
+
+    return max(candidates, key=payload_score)
+
+
 def extract_request_fields(description: str, sample_payload: dict):
     fields = list(sample_payload.keys())
 
@@ -84,7 +150,7 @@ def build_document(item):
     raw_body = request.get("body", {}).get("raw", "")
 
     endpoint = normalize_endpoint(name, request_url)
-    sample_payload = extract_sample_payload(raw_body)
+    sample_payload = extract_sample_payload_from_item(item)
     request_fields = extract_request_fields(description, sample_payload)
     source = f"{BASE}/#{endpoint}"
 

@@ -7,8 +7,8 @@ class EndpointSchemaServiceTests(unittest.TestCase):
     def setUp(self):
         self.service = EndpointSchemaService()
 
-    def test_refund_query_returns_code_example(self):
-        answer = self.service.answer_structured_query("Show refund API in php")
+    def test_order_refund_query_returns_code_example(self):
+        answer = self.service.answer_structured_query("Show order refund API in php")
 
         self.assertIsNotNone(answer)
         self.assertIn("https://YOUR_APPKEY.sticky.io/api/order_refund", answer)
